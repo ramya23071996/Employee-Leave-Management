@@ -1,0 +1,11 @@
+{% extends 'leave/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h2>Welcome to the Leave Management System</h2>
+    <p>Use the navigation bar to manage your leave requests.</p>
+    <a href="{% url 'leave-list' %}" class="btn btn-primary">View Leave Requests</a>
+</div>
+{% endblock %}

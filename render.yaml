@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: leave-management-app
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn leave_project.wsgi:application
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true

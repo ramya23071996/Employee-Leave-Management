@@ -1,0 +1,23 @@
+{% extends 'leave/base.html' %}
+
+{% block title %}Leave Requests{% endblock %}
+
+{% block content %}
+<h2>Leave Requests</h2>
+<a class="btn btn-success mb-3" href="{% url 'leave-create' %}">Request Leave</a>
+<ul class="list-group">
+  {% for leave in object_list %}
+    <li class="list-group-item">
+      {{ leave.employee.username }} - {{ leave.status }}
+      {% if request.user == leave.employee or request.user.is_staff or request.user.is_superuser %}
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'leave-edit' leave.pk %}">Edit</a>
+      {% endif %}
+      {% if request.user == leave.employee or request.user.is_superuser %}
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'leave-delete' leave.pk %}">Delete</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li class="list-group-item">No leave requests found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
